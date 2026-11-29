@@ -1,6 +1,7 @@
 from typing import List, Optional
 import cv2
 import numpy as np
+from sklearn.cluster import MiniBatchKMeans
 
 
 class DenseSIFTBoVW:
@@ -18,7 +19,7 @@ class DenseSIFTBoVW:
         self.max_train_descriptors = max_train_descriptors
         self.random_state = random_state
         self.sift = cv2.SIFT_create()
-        self.kmeans = None
+        self.kmeans: Optional[MiniBatchKMeans] = None
 
     def extract_dense_descriptors(self, image_path: str) -> np.ndarray:
         gray = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
@@ -44,3 +45,53 @@ class DenseSIFTBoVW:
             return np.zeros((0, 128), dtype=np.float32)
 
         return np.vstack(all_descriptors)
+
+    def fit_vocabulary(self, train_image_paths: List[str]) -> "DenseSIFTBoVW":
+        rng = np.random.default_rng(self.random_state)
+        sampled_chunks: List[np.ndarray] = []
+        total_collected = 0
+
+        for path in train_image_paths:
+            desc = self.extract_dense_descriptors(path)
+            if len(desc) == 0:
+                continue
+            if total_collected + len(desc) > self.max_train_descriptors:
+                needed = max(1, self.max_train_descriptors - total_collected)
+                idx = rng.choice(len(desc), size=min(needed, len(desc)), replace=False)
+                sampled_chunks.append(desc[idx])
+                total_collected += len(idx)
+                break
+            sampled_chunks.append(desc)
+            total_collected += len(desc)
+
+        if not sampled_chunks:
+            raise RuntimeError("No SIFT descriptors could be extracted from training images.")
+
+        corpus = np.vstack(sampled_chunks)
+        self.kmeans = MiniBatchKMeans(
+            n_clusters=self.vocab_size,
+            random_state=self.random_state,
+            batch_size=4096,
+            n_init="auto",
+        )
+        self.kmeans.fit(corpus)
+        return self
+
+    def encode_image(self, image_path: str) -> np.ndarray:
+        if self.kmeans is None:
+            raise RuntimeError("Vocabulary has not been fitted. Call fit_vocabulary first.")
+
+        desc = self.extract_dense_descriptors(image_path)
+        hist = np.zeros(self.vocab_size, dtype=np.float32)
+        if len(desc) == 0:
+            return hist
+
+        words = self.kmeans.predict(desc)
+        counts = np.bincount(words, minlength=self.vocab_size).astype(np.float32)
+        norm = np.linalg.norm(counts)
+        if norm > 0:
+            counts /= norm
+        return counts
+
+    def transform(self, image_paths: List[str]) -> np.ndarray:
+        return np.vstack([self.encode_image(p) for p in image_paths])
