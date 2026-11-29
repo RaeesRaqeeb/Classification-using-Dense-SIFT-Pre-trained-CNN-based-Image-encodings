@@ -1,9 +1,8 @@
-```markdown
 # Image Classification: Dense SIFT (BoVW) vs. Pre-trained 1K/21K Encodings
 
 This repository implements and compares two computer vision image classification pipelines on the **`pizza_steak_sushi`** dataset (`train/` and `test/` splits across 3 classes: `pizza`, `steak`, `sushi`) using a **Linear Support Vector Machine (`LinearSVC`)** classifier:
 
-1. **Classical Computer Vision:** Multi-scale Dense SIFT descriptors quantized into Bag of Visual Words (BoVW) histograms across vocabulary sizes $K \in \{10, 50, 100, 200, 400\}$ + `LinearSVC`[cite: 3, 5].
+1. **Classical Computer Vision:** Multi-scale Dense SIFT descriptors quantized into Bag of Visual Words (BoVW) histograms across vocabulary sizes K in {10, 50, 100, 200, 400} + `LinearSVC`.
 2. **Transfer Learning:** Pooled image embeddings from 5 pre-trained ImageNet-1K / ImageNet-21K models loaded via Hugging Face + `LinearSVC`.
 
 ---
@@ -35,17 +34,11 @@ This repository implements and compares two computer vision image classification
 
 | Aspect | Assignment 1: Dense SIFT + BoVW | Assignment 2: Pre-trained 1K/21K Encodings |
 | --- | --- | --- |
-| **Feature Paradigm** | Handcrafted local gradient descriptors
-
- | Deep learned hierarchical representations |
+| **Feature Paradigm** | Handcrafted local gradient descriptors | Deep learned hierarchical representations |
 | **Input Channels** | Grayscale (`1` channel) | RGB (`3` channels, model-specific normalization) |
-| **Extraction Process** | Dense grid sampling (`step=8`, scales `[4, 8, 12]`) $\rightarrow$ 128-D SIFT $\rightarrow$ MiniBatchKMeans codebook $\rightarrow$ L2-normalized word histogram
-
- | Frozen Hugging Face `timm` backbone (`num_classes=0`) $\rightarrow$ global pooled embedding $\rightarrow$ L2-normalization |
-| **Feature Dimension** | $K \in \{10, 50, 100, 200, 400\}$ | `768` to `2048` depending on backbone |
-| **Spatial & Color Info** | Discards color and global spatial layout
-
- | Preserves color cues, part relationships, and global context |
+| **Extraction Process** | Dense grid sampling (`step=8`, scales `[4, 8, 12]`) -> 128-D SIFT -> MiniBatchKMeans codebook -> L2-normalized word histogram | Frozen Hugging Face `timm` backbone (`num_classes=0`) -> global pooled embedding -> L2-normalization |
+| **Feature Dimension** | K in {10, 50, 100, 200, 400} | `768` to `2048` depending on backbone |
+| **Spatial & Color Info** | Discards color and global spatial layout | Preserves color cues, part relationships, and global context |
 | **Classifier** | `StandardScaler` + `LinearSVC(C=1.0)` | `StandardScaler` + `LinearSVC(C=1.0)` |
 
 ---
@@ -54,7 +47,7 @@ This repository implements and compares two computer vision image classification
 
 ### Assignment 1: Dense SIFT BoVW + Linear SVM
 
-| Visual Words ($K$) | Test Accuracy | Macro-F1 | Pizza F1 (`n=25`) | Steak F1 (`n=19`) | Sushi F1 (`n=31`) |
+| Visual Words (K) | Test Accuracy | Macro-F1 | Pizza F1 (`n=25`) | Steak F1 (`n=19`) | Sushi F1 (`n=31`) |
 | --- | --- | --- | --- | --- | --- |
 | **10** | 49.33% | 0.4721 | 0.6102 | 0.3333 | 0.4727 |
 | **50** | 60.00% | 0.5965 | 0.6071 | 0.5641 | 0.6182 |
@@ -76,9 +69,9 @@ This repository implements and compares two computer vision image classification
 
 ## Key Takeaways
 
-* **Vocabulary Scaling in BoVW:** Increasing visual words from `10` to `400` improves Dense SIFT accuracy from **49.33%** to **64.00%** as finer local patch textures are separated, though gains plateau between `100` and `200` words.
-* **Representation Gap (+34.67% Accuracy):** Even with the exact same `LinearSVC` classifier, switching from Dense SIFT histograms (`64.00%`) to pre-trained vision representations (`92.00%–98.67%`) yields a massive jump because deep encoders preserve RGB color information, multi-scale part structure, and high-level semantic features learned from ImageNet-1K / ImageNet-21K.
-* **1K vs. 21K Pre-training:** Models pre-trained on the broader **ImageNet-21K** dataset (`convnext_small` at **96.00%** and `vit_base_patch16_224` at **98.67%**, misclassifying only 1 of 75 test images) outperform ImageNet-1K-only CNN backbones (`92.00%–94.67%`).
+* Increasing visual words from `10` to `400` improves Dense SIFT accuracy from **49.33%** to **64.00%** as finer local patch textures are separated, though gains plateau between `100` and `200` words.
+* Even with the exact same `LinearSVC` classifier, switching from Dense SIFT histograms (**64.00%**) to pre-trained vision representations (**92.00%–98.67%**) yields a **+34.67%** top accuracy gain because deep encoders preserve RGB color information, multi-scale part structure, and high-level semantic features learned from ImageNet-1K / ImageNet-21K.
+* Models pre-trained on the broader **ImageNet-21K** dataset (`convnext_small` at **96.00%** and `vit_base_patch16_224` at **98.67%**, misclassifying only 1 of 75 test images) outperform ImageNet-1K-only CNN backbones (**92.00%–94.67%**).
 
 ---
 
