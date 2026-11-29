@@ -1,0 +1,197 @@
+[
+  {
+    "model_name": "hf-hub:timm/resnet50.a1_in1k",
+    "feature_dim": 2048,
+    "accuracy": 0.9333333333333333,
+    "macro_f1": 0.9303246501852774,
+    "report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1-score": 0.9795918367346939,
+        "support": 25.0
+      },
+      "1": {
+        "precision": 0.8181818181818182,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.8780487804878049,
+        "support": 19.0
+      },
+      "2": {
+        "precision": 0.9655172413793104,
+        "recall": 0.9032258064516129,
+        "f1-score": 0.9333333333333333,
+        "support": 31.0
+      },
+      "accuracy": 0.9333333333333333,
+      "macro avg": {
+        "precision": 0.9278996865203762,
+        "recall": 0.9368647425014148,
+        "f1-score": 0.9303246501852774,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.9396865203761755,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9347474144129196,
+        "support": 75.0
+      }
+    }
+  },
+  {
+    "model_name": "hf-hub:timm/convnext_small.fb_in22k_ft_in1k",
+    "feature_dim": 768,
+    "accuracy": 0.96,
+    "macro_f1": 0.956803565098496,
+    "report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1-score": 0.9795918367346939,
+        "support": 25.0
+      },
+      "1": {
+        "precision": 0.9,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9230769230769231,
+        "support": 19.0
+      },
+      "2": {
+        "precision": 0.967741935483871,
+        "recall": 0.967741935483871,
+        "f1-score": 0.967741935483871,
+        "support": 31.0
+      },
+      "accuracy": 0.96,
+      "macro avg": {
+        "precision": 0.9559139784946237,
+        "recall": 0.9583701188455008,
+        "f1-score": 0.956803565098496,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.9613333333333333,
+        "recall": 0.96,
+        "f1-score": 0.9603767660910517,
+        "support": 75.0
+      }
+    }
+  },
+  {
+    "model_name": "hf-hub:timm/efficientnet_b0.ra_in1k",
+    "feature_dim": 1280,
+    "accuracy": 0.9466666666666667,
+    "macro_f1": 0.9434705029552806,
+    "report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1-score": 0.9795918367346939,
+        "support": 25.0
+      },
+      "1": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9,
+        "support": 19.0
+      },
+      "2": {
+        "precision": 0.9666666666666667,
+        "recall": 0.9354838709677419,
+        "f1-score": 0.9508196721311475,
+        "support": 31.0
+      },
+      "accuracy": 0.9466666666666667,
+      "macro avg": {
+        "precision": 0.9412698412698414,
+        "recall": 0.9476174306734578,
+        "f1-score": 0.9434705029552806,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.9500317460317459,
+        "recall": 0.9466666666666667,
+        "f1-score": 0.9475360767257723,
+        "support": 75.0
+      }
+    }
+  },
+  {
+    "model_name": "hf-hub:timm/densenet121.ra_in1k",
+    "feature_dim": 1024,
+    "accuracy": 0.92,
+    "macro_f1": 0.9204693611473272,
+    "report": {
+      "0": {
+        "precision": 0.8888888888888888,
+        "recall": 0.96,
+        "f1-score": 0.9230769230769231,
+        "support": 25.0
+      },
+      "1": {
+        "precision": 0.9,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9230769230769231,
+        "support": 19.0
+      },
+      "2": {
+        "precision": 0.9642857142857143,
+        "recall": 0.8709677419354839,
+        "f1-score": 0.9152542372881356,
+        "support": 31.0
+      },
+      "accuracy": 0.92,
+      "macro avg": {
+        "precision": 0.9177248677248677,
+        "recall": 0.9261120543293718,
+        "f1-score": 0.9204693611473272,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.9228677248677248,
+        "recall": 0.92,
+        "f1-score": 0.9198435462842243,
+        "support": 75.0
+      }
+    }
+  },
+  {
+    "model_name": "hf-hub:timm/vit_base_patch16_224.augreg_in21k_ft_in1k",
+    "feature_dim": 768,
+    "accuracy": 0.9866666666666667,
+    "macro_f1": 0.984650270364556,
+    "report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1-score": 0.9795918367346939,
+        "support": 25.0
+      },
+      "1": {
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1-score": 0.9743589743589743,
+        "support": 19.0
+      },
+      "2": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 31.0
+      },
+      "accuracy": 0.9866666666666667,
+      "macro avg": {
+        "precision": 0.9833333333333334,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.984650270364556,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.9873333333333333,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.9867015524158381,
+        "support": 75.0
+      }
+    }
+  }
+]
